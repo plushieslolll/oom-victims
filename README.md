@@ -18,6 +18,20 @@ PID 123 worker 4.0 MiB anonymous RSS
 
 Replace example.txt with your own input or pipe text to the script.
 
+## JSON Lines
+
+Write OOM victim memory usage as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 oom-victims.py --jsonl < example.txt
+```
+
+First output record
+
+```json
+{"pid": 123, "process": "worker", "anon_rss_kib": 4096}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.

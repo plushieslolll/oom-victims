@@ -1,3 +1,4 @@
+import json
 import pathlib
 import subprocess
 import sys
@@ -29,6 +30,17 @@ class Cases(unittest.TestCase):
 
     def test_input_boundaries(self):
         self.check([], 'Killed process 25 (worker) pool) total-vm:8kB, anon-rss:2048kB', 'PID 25 worker) pool 2.0 MiB anonymous RSS')
+
+    def test_json_lines(self):
+        args = ['--jsonl']
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *args], input='Killed process 123 (worker x) total-vm:1kB, anon-rss:10kB',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = [json.loads(line) for line in result.stdout.splitlines()]
+        expected = [{'pid': 123, 'process': 'worker x', 'anon_rss_kib': 10}]
+        self.assertEqual(rows, expected)
 
     def test_examples(self):
         self.check([], 'Killed process 1 (a b) total-vm:0kB, anon-rss:1024kB', 'PID 1 a b 1.0 MiB anonymous RSS')
