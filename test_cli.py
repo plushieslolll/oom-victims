@@ -27,6 +27,9 @@ class Cases(unittest.TestCase):
                 self.assertIn("Example:", result.stdout)
                 self.assertEqual(result.stderr, "")
 
+    def test_input_boundaries(self):
+        self.check([], 'Killed process 25 (worker) pool) total-vm:8kB, anon-rss:2048kB', 'PID 25 worker) pool 2.0 MiB anonymous RSS')
+
     def test_examples(self):
         self.check([], 'Killed process 1 (a b) total-vm:0kB, anon-rss:1024kB', 'PID 1 a b 1.0 MiB anonymous RSS')
         self.check([], 'not killed', '')
