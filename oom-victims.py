@@ -11,6 +11,6 @@ if sys.argv[1:] in (["-h"], ["--help"]):
     sys.exit(0)
 
 for line in sys.stdin:
-    m = re.search(r'Killed process (\d+) \((.*?)\) .*?anon-rss:(\d+)kB',line)
+    m = re.search(r'Killed process (\d+) \((.*?)\) (?=total-vm:|anon-rss:|file-rss:).*?anon-rss:(\d+)kB',line)
     if m:
         print(f'PID {m[1]} {m[2]} {int(m[3])/1024:.1f} MiB anonymous RSS')
